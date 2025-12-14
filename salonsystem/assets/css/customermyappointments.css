@@ -1,0 +1,534 @@
+/* ============================================================
+   YOUR ORIGINAL CSS (PRESERVED)
+   ============================================================ */
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px;
+    transition: margin-left .5s;
+}
+
+/* ================== NAVBAR STYLES ================== */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Hamburger Menu Button */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    color: #ff4e97;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ================== SIDEBAR (Home Page Style - Flat) ================== */
+.sidenav {
+    height: 100%;
+    width: 0; 
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff !important;
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s ease 0s, visibility 0s linear 0.1s;
+    text-align: left;
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s, visibility 0s linear 0.4s;
+}
+
+/* User Info Header */
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    white-space: nowrap;
+}
+
+/* Divider Line */
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+/* Links (Left Border Style) */
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    white-space: nowrap;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* Hover & Active State */
+.sidenav a:hover,
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+    box-shadow: none;
+}
+
+.logout-link {
+    color: #dc3545 !important;
+}
+
+.logout-link:hover {
+    background-color: #fff5f5 !important;
+    border-left-color: #dc3545 !important;
+}
+
+/* Close Button */
+.sidenav .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0 15px;
+    border: none;
+    text-align: right;
+    display: block;
+    width: 100%;
+}
+
+.sidenav .closebtn:hover {
+    background: none !important;
+    color: #ff4e97;
+    border: none !important;
+}
+
+/* ================== PAGE CONTENT ================== */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-container h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ================== CARD (Crucial for Table Visibility) ================== */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+/* ================== TABLE STYLES ================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+    min-width: 800px;
+}
+
+table thead {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+}
+
+table th {
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #ffe4e6;
+    color: #555;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background-color: #fffafc;
+}
+
+/* ================== STATUS BADGES ================== */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status.pending { background: #fff3cd; color: #856404; }
+.status.confirmed { background: #d4edda; color: #155724; }
+.status.completed { background: #cce5ff; color: #004085; }
+.status.cancelled { background: #f8d7da; color: #721c24; }
+
+/* ================== BUTTONS ================== */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cancel-btn { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.cancel-btn:hover { background: #c0392b; }
+
+.reschedule-btn { background: linear-gradient(135deg, #3498db, #2980b9); }
+.reschedule-btn:hover { background: #2980b9; }
+
+.reschedule-input {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    background: #fff;
+    transition: border-color 0.3s;
+}
+
+.reschedule-input:focus {
+    outline: none;
+    border-color: #ff4e97;
+}
+
+/* Form layout inside table cell */
+form[style*="display:inline-block"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+/* ================== MESSAGES ================== */
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.message.success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+@media (max-width: 1024px) {
+    .page-container { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .page-container { padding: 15px; }
+    .card { padding: 15px; }
+    
+    table th, table td { padding: 12px 10px; font-size: 0.9rem; }
+    .btn { padding: 6px 12px; font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+    .navbar { flex-direction: column; height: auto; padding: 10px; }
+    .navbar .name { margin-bottom: 10px; font-size: 1.5rem; }
+    .sidenav .closebtn { right: 15px; font-size: 40px; }
+    
+    table td { padding: 10px; }
+    
+    form[style*="display:inline-block"] {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .reschedule-input { width: 100%; margin-bottom: 5px; }
+    .btn { width: 100%; }
+}
+
+/* ============================================================
+   ADDED STYLES FOR ACTION DROPDOWN & MODAL (REQUIRED FOR POPUPS)
+   ============================================================ */
+
+/* --- Action Button Container --- */
+.action-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* --- The Main "Action" Button --- */
+.btn-action {
+    background-color: #ff4e97; /* Pink theme */
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.btn-action:hover {
+    background-color: #e63e85;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Dropdown Menu (Hidden by default) --- */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #ffffff;
+    min-width: 170px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 10;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ffe4e6;
+}
+
+/* --- Links/Buttons inside Dropdown --- */
+.dropdown-content button, 
+.dropdown-content a {
+    color: #555;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+.dropdown-content button:last-child { border-bottom: none; }
+
+.dropdown-content button:hover, 
+.dropdown-content a:hover {
+    background-color: #fff0f5;
+    color: #ff4e97;
+}
+
+/* Helper class to show dropdown via JS */
+.show { display: block; }
+
+/* --- Reschedule & Cancel Modal Overlay --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Modal Box --- */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation: fadeIn 0.3s;
+    border: 1px solid #ffe4e6;
+}
+
+.modal h3 {
+    margin-top: 0;
+    color: #ff4e97;
+    margin-bottom: 15px;
+}
+
+/* Text area for Cancel Reason */
+.modal textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+}
+.modal textarea:focus {
+    outline: none;
+    border-color: #ff4e97;
+}
+
+/* Date Input */
+.modal input[type="datetime-local"] {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* Modal Buttons Container */
+.modal-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* Modal Action Buttons */
+.btn-confirm {
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-close {
+    background: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Request Cancel Button (Red) */
+.btn-request {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-request:hover {
+    background-color: #c82333;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

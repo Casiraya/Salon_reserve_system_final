@@ -1,0 +1,306 @@
+/* ------------------ Global Styles ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------ Top Navbar ------------------ */
+.top-navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.top-navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-navbar .brand h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* Hamburger Menu Icon */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+.menu-btn:hover { color: #ff4e97; }
+
+/* ------------------ SIDENAV (BURGER MENU) ------------------ */
+.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.1s ease 0s;
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    background-color: #fffafc;
+    border-bottom: 1px solid #ffe4e6;
+    white-space: normal;
+}
+
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.2s ease-in-out;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidenav a:hover {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+}
+
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+    font-weight: 700;
+}
+
+.logout-link { color: #dc3545 !important; }
+.logout-link:hover { background-color: #fff5f5 !important; border-left-color: #dc3545 !important; }
+
+.closebtn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0;
+    border: none;
+    background: none !important;
+    color: #888;
+    width: auto;
+    cursor: pointer;
+}
+.closebtn:hover { color: #ff4e97; }
+
+/* ------------------ Container & Main Content ------------------ */
+.container {
+    display: block;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    width: 100%;
+}
+
+.dashboard-content {
+    padding: 40px;
+    background: #fffafc;
+    width: 100%;
+    margin-left: 0; /* Reset margin since sidebar is hidden */
+}
+
+/* ------------------ Form Card ------------------ */
+.card.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    max-width: 600px;
+    margin: 0 auto; /* Center the form */
+}
+
+/* Page Title (Moved out of card slightly in design, typically) */
+.dashboard-content h2 {
+    color: #ff4e97;
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ------------------ Form Inputs ------------------ */
+.card.form-card form div {
+    margin-bottom: 20px;
+}
+
+.card.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.card.form-card input[type="text"],
+.card.form-card input[type="number"],
+.card.form-card select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #ffe4e6;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.card.form-card input:focus,
+.card.form-card select:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+}
+
+/* ------------------ Form Buttons ------------------ */
+.card.form-card button,
+.card.form-card .back-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.card.form-card button {
+    background: linear-gradient(135deg, #28a745 0%, #45c35d 100%);
+    color: white;
+}
+
+.card.form-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 201, 176, 0.3);
+}
+
+.card.form-card .back-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #e66771 100%);
+    color: white;
+}
+
+.card.form-card .back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* ------------------ Responsive ------------------ */
+@media (max-width: 768px) {
+    .dashboard-content { padding: 30px 20px; }
+    .card.form-card { padding: 20px; }
+    
+    .top-navbar .brand h1 { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .top-navbar { padding: 0 15px; }
+    .top-navbar .brand h1 { font-size: 1.3rem; }
+    
+    .dashboard-content { padding: 20px 15px; }
+    .card.form-card { padding: 15px; }
+    .card.form-card button,
+    .card.form-card .back-btn { width: 100%; margin-bottom: 10px; margin-right: 0; }
+    
+    .sidenav .closebtn { right: 15px; font-size: 40px; }
+}
+
+/* ------------------ Custom File Input Styling ------------------ */
+input[type="file"] {
+    background-color: #fffafc;
+    padding: 10px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    width: 100%;
+    color: #555;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #ff4e97;
+    background-color: white;
+}
+
+/* Style the "Choose File" button inside the input */
+input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+input[type="file"]::file-selector-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(255, 78, 151, 0.3);
+}

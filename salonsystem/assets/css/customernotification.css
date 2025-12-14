@@ -1,0 +1,283 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px;
+    transition: margin-left .5s;
+}
+
+/* ================== NAVBAR STYLES ================== */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    color: #ff4e97;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ================== SIDEBAR ================== */
+.sidenav {
+    height: 100%;
+    width: 0; 
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff !important;
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.1s ease 0s;
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    white-space: nowrap;
+}
+
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidenav a:hover,
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+}
+
+.logout-link { color: #dc3545 !important; }
+.logout-link:hover { background-color: #fff5f5 !important; border-left-color: #dc3545 !important; }
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0 15px;
+    border: none;
+    text-align: right;
+    width: 100%;
+}
+
+.sidenav .closebtn:hover {
+    background: none !important;
+    color: #ff4e97;
+}
+
+/* ================== PAGE CONTENT ================== */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-container h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ================== NOTIFICATION TABLE STYLES ================== */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 800px;
+}
+
+/* Header Styling */
+table thead {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+}
+
+/* --- THE FIX: PREVENT HEADER FROM TURNING WHITE ON HOVER --- */
+table thead tr:hover {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%) !important;
+}
+
+table th {
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+table td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #ffe4e6;
+    color: #555;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Row States */
+tr.unread {
+    background-color: #fff0f5; /* Light pink for unread */
+    font-weight: 600;
+}
+
+tr.read {
+    background-color: #fff;
+}
+
+/* --- THE FIX: HOVER EFFECT ONLY FOR BODY ROWS --- */
+table tbody tr:hover {
+    background-color: #fff5fa;
+}
+
+/* Badges */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background: #f0f0f0;
+    color: #555;
+    display: inline-block;
+}
+
+.type-appointment { background: #e3f2fd; color: #1976d2; }
+.type-promo { background: #fff3cd; color: #856404; }
+
+.status-unread { color: #e91e63; font-weight: bold; }
+.status-read { color: #28a745; }
+
+/* Mark as Read Button */
+.btn-read {
+    display: inline-block;
+    padding: 8px 16px;
+    background: white;
+    color: #ff4e97;
+    border: 1px solid #ff4e97;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-read:hover {
+    background: #ff4e97;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(255, 78, 151, 0.2);
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+@media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .card { padding: 15px; }
+    table th, table td { padding: 12px 10px; font-size: 0.9rem; }
+}
+
+@media (max-width: 480px) {
+    .navbar { flex-direction: column; height: auto; padding: 10px; }
+    .sidenav .closebtn { right: 15px; font-size: 40px; }
+}

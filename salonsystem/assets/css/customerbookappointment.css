@@ -1,0 +1,367 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px; /* Space for fixed navbar */
+    transition: margin-left .5s;
+}
+
+/* ================== NAVBAR STYLES ================== */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Hamburger Menu Button */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    color: #ff4e97;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ================== SIDEBAR (Home Page Style - Flat) ================== */
+.sidenav {
+    height: 100%;
+    width: 0; 
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff !important; /* Force White Background */
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s ease 0s, visibility 0s linear 0.1s;
+    text-align: left; /* Left align like home page */
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s, visibility 0s linear 0.4s;
+}
+
+/* User Info Header */
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    white-space: nowrap;
+}
+
+/* Divider Line */
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+/* Links (Left Border Style - No Pills) */
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent; /* Transparent left border */
+    white-space: nowrap;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* Hover & Active State - LEFT PINK BORDER */
+.sidenav a:hover,
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important; /* Pink Border on Left */
+    box-shadow: none;
+}
+
+.logout-link {
+    color: #dc3545 !important;
+}
+
+.logout-link:hover {
+    background-color: #fff5f5 !important;
+    border-left-color: #dc3545 !important;
+}
+
+/* Close Button */
+.sidenav .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0 15px;
+    border: none;
+    text-align: right;
+    display: block;
+    width: 100%;
+}
+
+.sidenav .closebtn:hover {
+    background: none !important;
+    color: #ff4e97;
+    border: none !important;
+}
+
+/* ================== PAGE CONTENT ================== */
+.page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-container h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ================== BOOKING FORM STYLES ================== */
+form {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 30px;
+}
+
+form label {
+    display: block;
+    color: #555;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+form strong {
+    color: #ff4e97;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+/* "Select Service/Staff" Links */
+form a {
+    color: #ff4e97;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 15px;
+    padding: 6px 12px;
+    border: 1px solid #ff4e97;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+form a:hover {
+    background: #ff4e97;
+    color: white;
+    text-decoration: none;
+}
+
+/* Input Fields */
+form input[type="datetime-local"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+    color: #555;
+    margin: 10px 0 20px 0;
+}
+
+form input[type="datetime-local"]:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+}
+
+/* --- BUTTONS --- */
+
+/* Primary Button (Book Appointment) */
+form button[type="submit"] {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 20px;
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 151, 0.3);
+}
+
+/* Secondary Button (Reset) - CLEANER STYLE */
+form button[type="button"] {
+    background: transparent;
+    color: #ff4e97;
+    border: 2px solid #ff4e97;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px; /* Spacing from top button */
+}
+
+form button[type="button"]:hover {
+    background: #ff4e97;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 151, 0.2);
+}
+
+/* Message Styles */
+p[style*="color:green"] {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #c3e6cb;
+    font-weight: 500;
+    text-align: center;
+}
+
+p[style*="color:red"] {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #f5c6cb;
+    font-weight: 500;
+    text-align: center;
+}
+
+form br {
+    display: none;
+}
+
+form > * {
+    margin-bottom: 25px;
+}
+
+/* List of Staff */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+ul li a {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+    background: #fff0f5;
+    border-color: #ffe4e6;
+    color: #ff4e97;
+}
+
+ul li a:hover {
+    background: #ff4e97;
+    color: white;
+    border-color: #ff4e97;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .page-container { padding: 15px; }
+    form { padding: 30px 25px; }
+    form a { display: block; margin: 10px 0 0 0; text-align: center; }
+}
+
+@media (max-width: 480px) {
+    .navbar { flex-direction: column; height: auto; padding: 10px; }
+    .sidenav .closebtn { right: 15px; font-size: 40px; }
+    form { padding: 25px 20px; }
+}

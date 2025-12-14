@@ -1,0 +1,467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding-top: 80px; /* Space for fixed navbar */
+    transition: margin-left .5s; /* Smooth transition if pushing content */
+}
+
+/* Navbar Styles */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Hamburger Menu Button */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    color: #ff4e97;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ---------------- SIDE NAVIGATION STYLES ---------------- */
+.sidenav {
+    height: 100%;
+    width: 0; /* JS handles the width toggle */
+    position: fixed;
+    z-index: 2000; /* Sit on top of everything */
+    top: 0;
+    left: 0;
+    background-color: #fff;
+    overflow-x: hidden; /* Hide horizontal scroll */
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth width slide */
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap; /* Prevent text crushing/wrapping */
+}
+
+/* Content Container
+   - Hidden by default (opacity 0)
+   - Fades in ONLY after sidebar width transition finishes
+*/
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    /* When closing, hide text immediately */
+    transition: opacity 0.1s ease 0s, visibility 0s linear 0.1s; 
+}
+
+/* When the sidebar has the 'active' class (added by JS on open) */
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    /* Wait 0.4s (sidebar width transition time) before showing text */
+    transition: opacity 0.4s ease 0.4s, visibility 0s linear 0.4s;
+}
+
+/* Links inside the sidenav */
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.3s;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    white-space: nowrap; 
+}
+
+/* Hover effect */
+.sidenav a:hover {
+    color: #ff4e97;
+    background-color: #fff0f5;
+    border-left: 4px solid #ff4e97;
+}
+
+/* Close button */
+.sidenav .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0 15px;
+    border: none;
+    text-align: right;
+    display: block;
+    width: 100%;
+}
+
+.sidenav .closebtn:hover {
+    background: none;
+    color: #ff4e97;
+    border: none;
+}
+
+/* User Info Section inside Nav */
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    white-space: nowrap;
+}
+
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+.logout-link {
+    color: #dc3545 !important;
+}
+
+.logout-link:hover {
+    background-color: #fff5f5 !important;
+    border-left-color: #dc3545 !important;
+}
+
+/* Home Page Styles */
+.home-page {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.home-page h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 20px;
+}
+
+/* ================= DASHBOARD WIDGETS ================= */
+
+/* Dashboard Container */
+.dashboard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.welcome-section h1 {
+    color: #ff4e97;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.welcome-section p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* --- Notification Alert (Themed) --- */
+.notification-alert {
+    background: white;
+    border-left: 5px solid #ff4e97; /* Pink accent */
+    padding: 20px 25px;
+    border-radius: 10px; /* Soft rounded corners */
+    box-shadow: 0 4px 15px rgba(255, 78, 151, 0.1); /* Pink-tinted shadow */
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.notification-alert:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 78, 151, 0.2);
+}
+
+.notif-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff0f5; /* Light pink circle */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ff4e97;
+    flex-shrink: 0;
+}
+
+.notif-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.notif-subtext {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: #ff4e97;
+    margin-top: 2px;
+}
+
+.notif-count {
+    background: #dc3545; /* Red for urgency */
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* --- Next Appointment Card --- */
+.next-appt-card {
+    background: white;
+    border-left: 5px solid #ff4e97;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.next-appt-card:hover {
+    transform: translateY(-3px);
+}
+
+.appt-details h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1.4rem;
+    font-family: Georgia, serif;
+}
+
+.appt-meta {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.appt-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-confirmed { background: #d4edda; color: #155724; }
+
+.appt-time-box {
+    text-align: right;
+    min-width: 100px;
+}
+
+.appt-day {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff4e97;
+    line-height: 1;
+}
+
+.appt-hour {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.appt-countdown {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 0.85rem;
+    color: #888;
+    background: #f8f9fa;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+/* --- Featured Services Section --- */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.featured-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border: 1px solid #ffe4e6;
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 78, 151, 0.15);
+}
+
+.featured-img-container {
+    height: 180px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.featured-card:hover .featured-img {
+    transform: scale(1.05);
+}
+
+.featured-price {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #ff4e97;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.featured-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.featured-content h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.featured-content p {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.book-btn-small {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+    border: none;
+}
+
+.book-btn-small:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .navbar .name {
+        font-size: 1.5rem;
+    }
+    
+    .sidenav {
+        padding-top: 15px;
+    }
+    
+    .sidenav a {
+        font-size: 1rem;
+    }
+
+    /* On very small screens, ensure close button is easily tappable */
+    .sidenav .closebtn {
+        right: 15px;
+        font-size: 40px;
+    }
+
+    .notification-alert, .next-appt-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    .appt-time-box {
+        text-align: left;
+        margin-top: 15px;
+    }
+}

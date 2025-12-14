@@ -1,0 +1,455 @@
+/* ------------------ Global Styles ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------ Top Navbar (Fixed) ------------------ */
+.top-navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.top-navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-navbar .brand h1 {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* Hamburger Menu Icon */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+.menu-btn:hover { color: #ff4e97; }
+
+/* ------------------ SIDENAV (BURGER MENU) ------------------ */
+.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.1s ease 0s;
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    background-color: #fffafc;
+    border-bottom: 1px solid #ffe4e6;
+    white-space: normal;
+}
+
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.2s ease-in-out;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidenav a:hover {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+}
+
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+    font-weight: 700;
+}
+
+.logout-link { color: #dc3545 !important; }
+.logout-link:hover { background-color: #fff5f5 !important; border-left-color: #dc3545 !important; }
+
+.closebtn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0;
+    border: none;
+    background: none !important;
+    color: #888;
+    width: auto;
+    cursor: pointer;
+}
+.closebtn:hover { color: #ff4e97; }
+
+/* ------------------ Container ------------------ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    margin-top: 64px; /* Push content down because Navbar is fixed */
+    min-height: calc(100vh - 64px);
+    display: block; /* Removed flex since sidebar is gone */
+}
+
+/* ------------------ Main Content ------------------ */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background: #fffafc;
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    overflow-x: hidden;
+    margin-left: 0; /* Reset margin */
+}
+
+/* ------------------ Inner Navbar ------------------ */
+.navbar {
+    background: #ffb6d5;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    margin-bottom: 30px;
+}
+
+.navbar h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* ------------------ Report Sections ------------------ */
+.report-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 30px;
+}
+
+.report-section h2 {
+    color: #ff4e97;
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #ffe4e6;
+}
+
+/* ------------------ Filter Form ------------------ */
+.filter-form {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-form label {
+    color: #555;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.filter-form select {
+    padding: 10px 14px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+    color: #555;
+    cursor: pointer;
+}
+
+.filter-form select:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+}
+
+/* ------------------ SCROLLABLE TABLE WRAPPER ------------------ */
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto; /* Force horizontal scroll */
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+    border-radius: 8px;
+    border: 1px solid #ffe4e6; /* Optional border */
+}
+
+/* ------------------ Report Tables ------------------ */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    /* Force table to be wide enough so columns don't squish */
+    min-width: 600px; 
+}
+
+.report-table th {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    white-space: nowrap;
+}
+
+.report-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ffe4e6;
+    color: #555;
+    font-size: 1rem;
+    white-space: nowrap; /* Prevent wrapping so rows stay clean */
+}
+
+.report-table tr:last-child td {
+    border-bottom: none;
+}
+
+.report-table tr:hover {
+    background-color: #fffafc;
+}
+
+/* ------------------ No Data Messages ------------------ */
+.report-table td[colspan="4"],
+.report-table td[colspan="2"] {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 40px 20px;
+    font-size: 1.1rem;
+    background-color: #fffafc;
+}
+
+/* ------------------ Print Button ------------------ */
+.print-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(255, 78, 151, 0.2);
+}
+
+.print-btn:hover {
+    background: linear-gradient(135deg, #ff2c84 0%, #ff74a6 100%);
+    box-shadow: 0 4px 14px rgba(255, 78, 151, 0.3);
+}
+
+/* ------------------ Responsive Design ------------------ */
+@media (max-width: 1024px) {
+    .report-section {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container { 
+        padding: 10px;
+        margin-top: 64px; 
+    }
+    
+    .main-content { 
+        width: 100%;
+        padding: 20px 10px; 
+    }
+    
+    .top-navbar .brand h1 { 
+        font-size: 1.5rem; 
+    }
+    
+    .navbar { 
+        padding: 15px 20px; 
+    }
+    
+    .navbar h1 { 
+        font-size: 1.5rem; 
+    }
+    
+    .report-section { 
+        padding: 20px; 
+    }
+    
+    .report-section h2 { 
+        font-size: 1.5rem; 
+    }
+    
+    .filter-form { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 10px; 
+    }
+    
+    /* Ensure scroll wrapper fits */
+    .table-responsive {
+        width: 100%;
+    }
+    
+    .report-table th,
+    .report-table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-navbar { 
+        padding: 0 15px; 
+    }
+    
+    .top-navbar .brand h1 { 
+        font-size: 1.3rem; 
+    }
+    
+    .sidenav .closebtn {
+        right: 15px;
+        font-size: 40px;
+    }
+    
+    .main-content { 
+        padding: 20px 10px; 
+    }
+    
+    .report-section { 
+        padding: 15px; 
+    }
+    
+    .report-section h2 { 
+        font-size: 1.3rem; 
+    }
+    
+    .report-table th,
+    .report-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ------------------ Print Styling ------------------ */
+@media print {
+    body {
+        background: white;
+    }
+
+    .top-navbar, .sidenav, .filter-form, .print-btn, .menu-btn {
+        display: none !important;
+    }
+
+    .container {
+        margin-top: 0;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .report-section {
+        border: none;
+        box-shadow: none;
+        margin-bottom: 40px;
+        page-break-inside: avoid;
+    }
+
+    .report-section h2 {
+        color: #000;
+        border-bottom: 2px solid #000;
+    }
+
+    .report-table th {
+        background: #000;
+        color: white;
+    }
+
+    .report-table td {
+        color: #000;
+        border-color: #ccc;
+    }
+    
+    /* When printing, let the table overflow naturally or fit page */
+    .table-responsive {
+        overflow: visible;
+        border: none;
+    }
+}

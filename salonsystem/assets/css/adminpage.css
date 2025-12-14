@@ -1,0 +1,325 @@
+/* ------------------ Global Styles ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding-top: 70px; /* Space for fixed navbar */
+    overflow-x: hidden;
+}
+
+/* ------------------ Top Navbar ------------------ */
+.top-navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    height: 64px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-navbar .brand h1 {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* Hamburger Menu Icon */
+.menu-btn {
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+.menu-btn:hover { color: #ff4e97; }
+
+.user-actions a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.2);
+}
+
+.user-actions a:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* ------------------ SIDENAV (BURGER MENU) ------------------ */
+.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: #ffffff;
+    overflow-x: hidden;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid #ffe4e6;
+    white-space: nowrap;
+}
+
+.sidenav-content {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.1s ease 0s;
+}
+
+.sidenav.active .sidenav-content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+.user-info {
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ff4e97;
+    font-family: Georgia, serif;
+    background-color: #fffafc;
+    border-bottom: 1px solid #ffe4e6;
+    white-space: normal;
+}
+
+.sidenav hr {
+    border: 0;
+    height: 1px;
+    background: #ffe4e6;
+    margin: 10px 0;
+}
+
+.sidenav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #555;
+    display: block;
+    transition: 0.2s ease-in-out;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.sidenav a:hover {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+}
+
+.sidenav a.active {
+    color: #ff4e97 !important;
+    background-color: #fff0f5 !important;
+    border-left: 4px solid #ff4e97 !important;
+    font-weight: 700;
+}
+
+.logout-link { color: #dc3545 !important; }
+.logout-link:hover { background-color: #fff5f5 !important; border-left-color: #dc3545 !important; }
+
+.closebtn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 36px;
+    margin-left: 0;
+    padding: 0;
+    border: none;
+    background: none !important;
+    color: #888;
+    width: auto;
+    cursor: pointer;
+}
+.closebtn:hover { color: #ff4e97; }
+
+/* ------------------ Container & Dashboard Content ------------------ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard-content {
+    background: #fffafc;
+    border-radius: 15px;
+    width: 100%;
+    padding: 20px;
+}
+
+.dashboard-content h2 {
+    color: #ff4e97;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ------------------ KPI Cards ------------------ */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #ff4e97;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+/* ------------------ Charts Section ------------------ */
+.chart-section {
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-top: 40px;
+}
+
+.chart-section h2 {
+    text-align: center;
+    color: #ff4e97;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+canvas {
+    width: 100% !important;
+    max-height: 350px;
+}
+
+/* ------------------ Upcoming Appointments ------------------ */
+.upcoming-appointments {
+    width: 100%;
+    margin-top: 50px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+}
+
+.upcoming-appointments h2 {
+    text-align: center;
+    color: #ff4e97;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.table-card {
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.appointments-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #ffe4e6;
+}
+
+.appointments-table thead {
+    background: linear-gradient(135deg, #ff4e97, #ff8eb4);
+}
+
+.appointments-table th {
+    color: white;
+    font-family: Georgia, serif;
+    padding: 14px 16px;
+    text-align: center;
+}
+
+.appointments-table td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ffe4e6;
+}
+
+.appointments-table tbody tr:hover {
+    background-color: #fff0f7;
+}
+
+/* ------------------ Status Badges ------------------ */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    text-transform: capitalize;
+}
+.status.pending { background: #ffc107; }
+.status.confirmed { background: #17a2b8; }
+.status.completed { background: #28a745; }
+.status.cancelled { background: #dc3545; }
+
+.no-appointments {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    padding: 20px 0;
+}
+
+/* ------------------ Responsive ------------------ */
+@media (max-width: 768px) {
+    .container { padding: 10px; }
+    .stat-cards { grid-template-columns: 1fr 1fr; }
+    .top-navbar .brand h1 { font-size: 1.4rem; }
+    .dashboard-content { padding: 15px; }
+    .header-flex { flex-direction: column; gap: 10px; align-items: flex-start; }
+}
